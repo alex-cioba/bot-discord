@@ -11,8 +11,8 @@ def merge_voucher_images(static_img_path: str, qr_bytes: io.BytesIO) -> io.Bytes
         img1 = Image.open(static_img_path)
         img2 = Image.open(qr_bytes)
 
-        ratio = img1.width / img2.width
-        img2 = img2.resize((img1.width, int(img2.height * ratio)), Image.LANCZOS)
+        new_height = int(img2.height * img1.width / img2.width)
+        img2 = img2.resize((img1.width, new_height), Image.LANCZOS)
 
         result = Image.new('RGB', (img1.width, img1.height + img2.height))
         result.paste(img1, (0, 0))
