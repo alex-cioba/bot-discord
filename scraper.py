@@ -8,7 +8,6 @@ from selenium.webdriver.support import expected_conditions as EC
 logger = logging.getLogger(__name__)
 
 def get_csrf_nonce() -> str:
-    """Extracts the dynamic forminator nonce from the target website using a headless browser."""
     options = webdriver.ChromeOptions()
     options.add_argument('--headless')
     options.add_argument('--no-sandbox')
@@ -16,7 +15,7 @@ def get_csrf_nonce() -> str:
     
     driver = None
     try:
-        logger.info("Initializing headless Chrome to fetch CSRF nonce...")
+        logger.info("Initializing Selenium to fetch CSRF nonce...")
         driver = webdriver.Chrome(options=options)
         driver.get("https://penny.isic.ro/")
         
@@ -34,7 +33,6 @@ def get_csrf_nonce() -> str:
             driver.quit()
 
 def submit_voucher_request(nonce: str, name: str, isic_id: str, email: str) -> bool:
-    """Sends the POST request with the dynamic nonce to trigger the voucher email."""
     payload = {
         "name-1": name,
         "name-2": isic_id,
@@ -51,7 +49,7 @@ def submit_voucher_request(nonce: str, name: str, isic_id: str, email: str) -> b
     try:
         logger.info("Submitting POST request for voucher...")
         response = requests.post(url="https://penny.isic.ro/wp-admin/admin-ajax.php", data=payload, headers=headers, timeout=15)
-        response.raise_for_status() # Aruncă eroare dacă statusul nu e 200 OK
+        response.raise_for_status()
         logger.info("Voucher request accepted by the server.")
         return True
     except requests.RequestException as e:

@@ -5,7 +5,6 @@ from PIL import Image
 logger = logging.getLogger(__name__)
 
 def merge_voucher_images(static_img_path: str, qr_bytes: io.BytesIO) -> io.BytesIO:
-    """Appends the fetched QR code below the static template image."""
     try:
         logger.info("Merging static template with downloaded QR code...")
         img1 = Image.open(static_img_path)
