@@ -23,8 +23,9 @@ GMAIL_PASS = os.getenv('GMAIL_PASS')
 IMAGINE_STATICA = os.getenv('IMAGINE_STATICA')
 ISIC_ID = os.getenv('ISIC_ID')
 NAME = os.getenv('NAME')
+FACULTATE = os.getenv('FACULTATE')
 
-if not all([DISCORD_TOKEN, GMAIL_USER, GMAIL_PASS, ISIC_ID, NAME, IMAGINE_STATICA]):
+if not all([DISCORD_TOKEN, GMAIL_USER, GMAIL_PASS, ISIC_ID, NAME, IMAGINE_STATICA, FACULTATE]):
     raise ValueError("missing variables from .env")
 
 intents = discord.Intents.default()
@@ -45,7 +46,7 @@ async def cod(ctx):
         await ctx.send("❌ Eroare la extragerea nonce-ului.")
         return
 
-    success = submit_voucher_request(nonce, NAME, ISIC_ID, GMAIL_USER)
+    success = submit_voucher_request(nonce, NAME, ISIC_ID, GMAIL_USER, FACULTATE)
     if not success:
         await ctx.send("❌ Cerere respinsa")
         return

@@ -32,14 +32,14 @@ def get_csrf_nonce() -> str:
         if driver:
             driver.quit()
 
-def submit_voucher_request(nonce: str, name: str, isic_id: str, email: str) -> bool:
+def submit_voucher_request(nonce: str, name: str, isic_id: str, email: str, facultate: str) -> bool:
     payload = {
         "name-1": name,
         "name-2": isic_id,
         "email-1": email,
-        "text-1": "UPT",
+        "text-1": facultate,
         "hidden-1": "{custom_value}",
-        "hidden-2": "0cb51dea-95c4-4b59-ba43-d06b27f2fb8f",
+        "hidden-2": "0cb51dea-95c4-4b59-ba43-d06b27f2fb8f",   # ID static de la site
         "forminator_nonce": nonce,
         "form_id": "10244",
         "action": "forminator_submit_form_custom-forms"
